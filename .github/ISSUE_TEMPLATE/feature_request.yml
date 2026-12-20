@@ -1,0 +1,38 @@
+name: Historyjka / pomysł
+description: Zaproponuj nową funkcję lub ulepszenie produktu
+title: "[FEATURE] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: Historia użytkownika
+      description: "Jako … chcę … aby …"
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Kryteria akceptacji
+      description: Lista punktów mierzalnych i weryfikowalnych
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priorytet (MoSCoW)
+      options:
+        - Must have
+        - Should have
+        - Could have
+        - Won't have
+    validations:
+      required: true
+  - type: input
+    id: epic
+    attributes:
+      label: Epik / element backlogu
+      placeholder: "np. E3 – Silnik reguł, CA-10"

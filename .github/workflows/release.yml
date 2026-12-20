@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+          cache-dependency-path: android/**/*.gradle.kts
+
+      - name: Build Android debug APK
+        working-directory: android
+        run: ./gradlew :app:assembleDebug --no-daemon
+
+      - uses: docker/setup-buildx-action@v4
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push versioned vision service image
+        uses: docker/build-push-action@v7
+        with:
+          context: vision-service
+          push: true
+          tags: |
+            ghcr.io/kingarthurikes/cardassistant-vision:${{ github.ref_name }}
+            ghcr.io/kingarthurikes/cardassistant-vision:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          body: |
+            ## CardAssistant ${{ github.ref_name }}
+
+            Wydanie zawiera:
+            - debugowy artefakt APK zbudowany przez Gradle,
+            - obraz serwisu wizyjnego w GHCR: `ghcr.io/kingarthurikes/cardassistant-vision:${{ github.ref_name }}` oraz `latest`.
+
+            Pełna lista zmian: wygenerowane notatki wydania poniżej.

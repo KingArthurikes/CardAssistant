@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Polityka bezpieczeństwa
+    url: https://github.com/KingArthurikes/CardAssistant/blob/main/SECURITY.md
+    about: Podatności zgłaszaj prywatnie zgodnie z SECURITY.md
+  - name: Tablica projektu (GitHub Projects)
+    url: https://github.com/users/KingArthurikes/projects/1
+    about: Backlog produktu i backlog sprintu

@@ -1,0 +1,8 @@
+# Właściciele kodu (CODEOWNERS)
+# Przegląd zmian w całym repozytorium wymaga zgody jednego z opiekunów/rozwojowców.
+
+* @KingArthurikes @FilipGrela @ka-obr @Prb1m
+
+/.github/ @KingArthurikes
+/android/rules-engine/ @KingArthurikes @ka-obr
+/vision-service/ @KingArthurikes @FilipGrela

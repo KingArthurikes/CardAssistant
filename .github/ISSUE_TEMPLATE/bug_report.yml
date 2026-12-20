@@ -1,0 +1,46 @@
+name: Zgłoszenie błędu
+description: Zgłoś błąd w aplikacji, silniku reguł lub serwisie wizyjnym
+title: "[BUG] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Opis błędu
+      description: Co się stało, a czego oczekiwano?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Kroki odtworzenia
+      placeholder: |
+        1. Uruchom aplikację na Androidzie...
+        2. Skonfiguruj stół...
+        3. Zaobserwowany efekt...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Obszar
+      options:
+        - Android / UI
+        - Silnik reguł
+        - Serwis wizyjny
+        - CI/CD i narzędzia
+        - Inne
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Wersja / commit
+      placeholder: "np. v0.1.0 lub skrót commita"
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Prywatność
+      options:
+        - label: Opis nie zawiera danych osobowych, klatek z kamery ani sekretów.
+          required: true
