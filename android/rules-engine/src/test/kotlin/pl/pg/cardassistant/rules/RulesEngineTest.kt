@@ -51,4 +51,23 @@ class RulesEngineTest {
         val empty = GameState(players = listOf("Marek"))
         assertTrue(RulesEngine.validateMove(empty, Card(Suit.CLUBS, Rank.ACE)).allowed)
     }
+
+    @Test
+    fun `rejects card of different rank when a required rank is set`() {
+        val requiredState = state.copy(
+            table = state.table.copy(requiredRank = Rank.TWO),
+        )
+        val result = RulesEngine.validateMove(requiredState, Card(Suit.HEARTS, Rank.FOUR))
+        assertFalse(result.allowed)
+        assertTrue(result.reason.contains("2"))
+    }
+
+    @Test
+    fun `accepts required rank regardless of suit`() {
+        val requiredState = state.copy(
+            table = state.table.copy(requiredRank = Rank.TWO),
+        )
+        val result = RulesEngine.validateMove(requiredState, Card(Suit.CLUBS, Rank.TWO))
+        assertTrue(result.allowed)
+    }
 }

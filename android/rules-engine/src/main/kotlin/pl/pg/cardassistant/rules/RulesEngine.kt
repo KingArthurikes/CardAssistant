@@ -61,8 +61,12 @@ object RulesEngine {
         val top = state.table.topCard
             ?: return MoveValidation(true, "Pusty stos – pierwsza karta może zostać zagrana.")
         val requiredRank = state.table.requiredRank
-        if (requiredRank != null && card.rank != requiredRank) {
-            return MoveValidation(false, "Wymagana wartość: ${requiredRank.label}.")
+        if (requiredRank != null) {
+            return if (card.rank == requiredRank) {
+                MoveValidation(true, "Ruch zgodny z narzuconą wartością: ${requiredRank.label}.")
+            } else {
+                MoveValidation(false, "Wymagana wartość: ${requiredRank.label}.")
+            }
         }
         if (state.table.activeSuit != null && card.suit != state.table.activeSuit && card.rank != top.rank) {
             return MoveValidation(false, "Karta nie pasuje kolorem ani wartością do ${top}.")
