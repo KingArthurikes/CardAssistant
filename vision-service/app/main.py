@@ -7,7 +7,7 @@ health check, service metadata and a validation stub for analyse requests.
 
 from __future__ import annotations
 
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from app import __version__
